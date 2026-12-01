@@ -48,20 +48,20 @@ es:
     CAUTION_TITLE_COLOR: Color del título de Precaución
 de:
   PLUGIN_GITHUB_MARKDOWN_ALERTS:
-    INCLUDE_CSS: CSS inkludieren
-    INCLUDE_CSS_HELP: Das mitgelieferte CSS im Github-Stil für die Alarme nutzen 
+    INCLUDE_CSS: CSS einbinden
+    INCLUDE_CSS_HELP: Das mitgelieferte CSS im GitHub-Stil für die Hinweisboxen nutzen
     ENABLE_OCTICONS: Octicons aktivieren
-    ENABLE_OCTICONS_HELP: SVG-Octicons für die Alarme aktivieren
-    WRAPPER_CLASS: Wrapper Klasse
-    TITLE_CLASS: Titel Klasse
-    BODY_CLASS: Body Klasse
+    ENABLE_OCTICONS_HELP: SVG-Octicons für die Hinweisboxen aktivieren
+    WRAPPER_CLASS: Wrapper-Klasse
+    TITLE_CLASS: Titel-Klasse
+    BODY_CLASS: Body-Klasse
     NOTE: Hinweis
     TIP: Tipp
     IMPORTANT: Wichtig
     WARNING: Achtung
     CAUTION: Vorsicht
-    NOTE_BORDER_COLOR: Rahmenfarbe Notiz
-    NOTE_TITLE_COLOR: Titelfarbe Notiz
+    NOTE_BORDER_COLOR: Rahmenfarbe Hinweis
+    NOTE_TITLE_COLOR: Titelfarbe Hinweis
     TIP_BORDER_COLOR: Rahmenfarbe Tipp
     TIP_TITLE_COLOR: Titelfarbe Tipp
     IMPORTANT_BORDER_COLOR: Rahmenfarbe Wichtig
