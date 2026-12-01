@@ -1,3 +1,9 @@
+# v2.0.2
+## 12/01/2026
+
+1. [](#new)
+    * German translation, thanks to [@dmesselken](https://github.com/dmesselken) [#7](https://github.com/trilbymedia/grav-plugin-github-markdown-alerts/pull/7)
+
 # v2.0.1
 ## 11/27/2026
 
