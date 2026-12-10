@@ -46,21 +46,36 @@ class GithubMarkdownAlertsPlugin extends Plugin
         if ($this->config->get('plugins.github-markdown-alerts.include_css')) {
             $this->grav['assets']
                 ->add('plugin://github-markdown-alerts/assets/github-markdown-alerts.css');
-            $colors = $this->config->get('plugins.github-markdown-alerts.colors');
-            $theme = ":root {
-    --gh-alert-note-border-color: {$colors['note-border']};
-    --gh-alert-note-title-color: {$colors['note-title']};
-    --gh-alert-tip-border-color: {$colors['tip-border']};
-    --gh-alert-tip-title-color: {$colors['tip-title']};
-    --gh-alert-important-border-color: {$colors['important-border']};
-    --gh-alert-important-title-color: {$colors['important-title']};
-    --gh-alert-warning-border-color: {$colors['warning-border']};
-    --gh-alert-warning-title-color: {$colors['warning-title']};
-    --gh-alert-caution-border-color: {$colors['caution-border']};
-    --gh-alert-caution-title-color: {$colors['caution-title']};
-}";
+            $colors = (array) $this->config->get('plugins.github-markdown-alerts.colors', []);
+            $vars = '';
+            foreach (['note', 'tip', 'important', 'warning', 'caution'] as $type) {
+                foreach (['border', 'title'] as $part) {
+                    $color = static::cssColor($colors["{$type}-{$part}"] ?? null);
+                    if ($color !== null) {
+                        $vars .= "    --gh-alert-{$type}-{$part}-color: {$color};\n";
+                    }
+                }
+            }
+            $theme = ":root {\n{$vars}}";
             $this->grav['assets']->addInlineCss($theme);
         }
+    }
+
+    /**
+     * A color value that is safe to print inside the inline style block: a hex
+     * color, a color keyword, or an rgb()/hsl() function. Anything else is
+     * dropped, so a value can't end the declaration or the style element.
+     */
+    public static function cssColor(mixed $value): ?string
+    {
+        if (!is_string($value)) {
+            return null;
+        }
+
+        $value = trim($value);
+        $pattern = '/^(#[0-9a-f]{3,8}|[a-z]+|(rgb|rgba|hsl|hsla)\([0-9a-z.,%\s\/+-]*\))$/i';
+
+        return preg_match($pattern, $value) ? $value : null;
     }
 
     public function registerEditorProPlugin($event)
