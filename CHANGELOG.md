@@ -1,8 +1,14 @@
+# v2.0.4
+## 12/10/2026
+
+1. [](#improved)
+    * Changelog tidy-up for 2.0.3
+
 # v2.0.3
 ## 12/10/2026
 
 1. [](#bugfix)
-    * Only print valid color values (hex, color names, `rgb()`/`hsl()`) into the inline alert styles, so a malformed color setting is skipped instead of breaking the page styles. Thanks [@SoronaReports](https://github.com/SoronaReports)
+    * Only print valid color values (hex, color names, `rgb()`/`hsl()`) into the inline alert styles, so a malformed color setting is skipped instead of breaking the page styles
 
 # v2.0.2
 ## 12/01/2026
